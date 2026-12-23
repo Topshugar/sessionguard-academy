@@ -11,12 +11,12 @@ import {
   Copy,
   Moon,
   RotateCcw,
-  ShieldCheck,
   Sparkles,
   Sun,
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import { BrandMark } from './components/editorial/BrandMark';
 import { CompletionCelebration } from './components/editorial/CompletionCelebration';
 import { EthicalLabsSection } from './components/editorial/EthicalLabsSection';
 import { GlossaryDrawer } from './components/editorial/GlossaryDrawer';
@@ -387,15 +387,21 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 dark:bg-[#0f172a] dark:text-slate-50 transition-colors duration-150">
-      {/* Clean Editorial Top Header with Global Role Lens Switcher */}
-      <header className="sticky top-0 z-40 bg-[#f8fafc]/92 dark:bg-[#0f172a]/92 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-6xl mx-auto h-16 px-5 sm:px-8 flex items-center justify-between gap-4 lg:gap-8">
-          {/* Zone 1: Wordmark */}
+      {/* Compact Sticky Header (h-14 max) */}
+      <header className="sticky top-0 z-40 bg-[#f8fafc]/95 dark:bg-[#0f172a]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+        <div className="max-w-6xl mx-auto h-14 px-4 sm:px-8 flex items-center justify-between gap-3 lg:gap-6">
+          {/* Zone 1: BrandMark + Wordmark */}
           <a
             href="#surfaces"
-            className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap shrink-0"
+            className="text-sm sm:text-base tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap shrink-0 min-h-[44px] inline-flex items-center gap-2"
           >
-            SessionGuard Academy
+            <BrandMark className="w-5 h-5 sm:w-[22px] sm:h-[22px] shrink-0 text-slate-900 dark:text-slate-50" />
+            <span className="inline-flex items-baseline gap-1.5">
+              <span className="font-semibold tracking-tight">SessionGuard</span>
+              <span className="hidden sm:inline text-sm font-normal text-slate-500 dark:text-slate-400">
+                Academy
+              </span>
+            </span>
           </a>
 
           {/* Zone 2: Concise Anchor Links (lg+) */}
@@ -468,7 +474,7 @@ export default function App() {
               onClick={() => setMobileLensOpen((prev) => !prev)}
               aria-expanded={mobileLensOpen}
               aria-label="Choose role lens"
-              className="md:hidden inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#141e33] text-xs font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap shrink-0"
+              className="md:hidden inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#141e33] text-xs font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap shrink-0 transition-colors duration-150"
             >
               <span>{activeLensMeta.label}</span>
               <ChevronDown
@@ -482,7 +488,7 @@ export default function App() {
               type="button"
               onClick={() => setGlossaryOpen(true)}
               aria-label="Open glossary"
-              className="hidden md:inline-flex items-center gap-1.5 px-3 h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#141e33] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-50 transition-colors duration-150 whitespace-nowrap shrink-0"
             >
               <BookOpen className="w-3.5 h-3.5 shrink-0" />
               <span>Glossary</span>
@@ -494,10 +500,10 @@ export default function App() {
               aria-pressed={state.soundEnabled}
               aria-label={state.soundEnabled ? 'Mute sound feedback' : 'Enable sound feedback'}
               title={state.soundEnabled ? 'Sound feedback on' : 'Sound feedback off'}
-              className={`hidden md:inline-flex items-center justify-center w-10 h-10 rounded-lg border transition-colors shrink-0 ${
+              className={`hidden md:inline-flex items-center justify-center w-11 h-11 rounded-lg transition-colors duration-150 shrink-0 ${
                 state.soundEnabled
-                  ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100/70 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
-                  : 'border-slate-200 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#141e33] dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800'
+                  ? 'text-emerald-700 bg-emerald-50/80 hover:bg-emerald-100/80 dark:bg-emerald-950/40 dark:text-emerald-300'
+                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
               }`}
             >
               {state.soundEnabled ? (
@@ -511,7 +517,7 @@ export default function App() {
               type="button"
               onClick={handleToggleTheme}
               aria-label={state.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#141e33] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shrink-0"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-50 transition-colors duration-150 shrink-0"
             >
               {state.theme === 'dark' ? (
                 <Sun className="w-4 h-4 shrink-0" />
@@ -524,7 +530,7 @@ export default function App() {
 
         {/* Collapsible Mobile Role Lens, Sound & Glossary Bar */}
         {mobileLensOpen && (
-          <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141e33] px-5 py-3 space-y-2.5">
+          <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141e33] px-4 py-3 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Role lens:
@@ -535,7 +541,7 @@ export default function App() {
                   onClick={handleToggleSound}
                   aria-pressed={state.soundEnabled}
                   aria-label={state.soundEnabled ? 'Mute sound feedback' : 'Enable sound feedback'}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                     state.soundEnabled
                       ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
                       : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0f172a] text-slate-700 dark:text-slate-200'
@@ -554,7 +560,7 @@ export default function App() {
                     setMobileLensOpen(false);
                     setGlossaryOpen(true);
                   }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0f172a] text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0f172a] text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0 transition-colors duration-150"
                 >
                   <BookOpen className="w-3.5 h-3.5 shrink-0" />
                   <span>Glossary</span>
@@ -574,7 +580,7 @@ export default function App() {
                     type="button"
                     onClick={() => handleChangeLens(opt.id)}
                     aria-pressed={active}
-                    className={`py-2.5 px-2 min-h-[42px] rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
+                    className={`py-2.5 px-2 min-h-[44px] rounded-full text-xs font-medium transition-colors duration-150 whitespace-nowrap ${
                       active
                         ? 'bg-slate-900 text-white dark:bg-slate-50 dark:text-slate-900'
                         : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
@@ -646,7 +652,7 @@ export default function App() {
       <section
         id="progress"
         aria-label="Your progress"
-        className="py-12 sm:py-16 border-t border-slate-200 dark:border-slate-800 scroll-mt-28"
+        className="py-10 md:py-16 bg-slate-100/70 dark:bg-[#0b1220] scroll-mt-28"
       >
         <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-4">
           <div className="flex items-center justify-between gap-4">
@@ -665,24 +671,22 @@ export default function App() {
 
           {/* Screenshot-ready Completion Card */}
           <div
-            className={`rounded-2xl border p-6 sm:p-8 space-y-6 transition-colors ${
+            className={`rounded-2xl border p-6 sm:p-8 space-y-6 shadow-xs transition-colors duration-150 ${
               allCompleted
                 ? 'border-emerald-300 bg-white dark:border-emerald-800/80 dark:bg-[#141e33] animate-completion-glow'
-                : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-[#141e33]'
+                : 'border-slate-200/80 bg-white dark:border-slate-800 dark:bg-[#141e33]'
             }`}
           >
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck
-                    className={`w-5 h-5 shrink-0 ${
-                      allCompleted
-                        ? 'text-emerald-600 dark:text-emerald-400'
-                        : 'text-slate-500 dark:text-slate-400'
-                    }`}
-                  />
+                <div className="flex items-center gap-2.5">
+                  <BrandMark className="w-6 h-6 shrink-0 text-slate-900 dark:text-slate-50" />
                   <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-                    SessionGuard Academy — Lab Completion
+                    SessionGuard{' '}
+                    <span className="font-normal text-slate-500 dark:text-slate-400">
+                      Academy
+                    </span>{' '}
+                    — Lab Completion
                   </h3>
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -694,19 +698,19 @@ export default function App() {
 
               <div className="flex flex-wrap items-center gap-2 shrink-0">
                 {allCompleted && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-xs font-semibold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-xs font-semibold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">
                     <Sparkles className="w-3.5 h-3.5 shrink-0" />
                     <span>100% Complete</span>
                   </span>
                 )}
-                <span className="inline-flex items-center px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0f172a] text-xs font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 dark:bg-[#0f172a] text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">
                   {activeLensMeta.label} Lens
                 </span>
               </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0f172a]/70 p-3.5 space-y-1">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   Walkthrough
                 </p>
@@ -714,7 +718,7 @@ export default function App() {
                   {walkthroughDone}/4
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0f172a]/70 p-3.5 space-y-1">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   Replay Lab
                 </p>
@@ -722,7 +726,7 @@ export default function App() {
                   {replayDone}/1
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0f172a]/70 p-3.5 space-y-1">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   Cookie Shield
                 </p>
@@ -730,7 +734,7 @@ export default function App() {
                   {shieldDone}/4
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0f172a]/70 p-3.5 space-y-1">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   OAuth Consent
                 </p>
@@ -738,7 +742,7 @@ export default function App() {
                   {oauthDone}/1
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0f172a]/70 p-3.5 space-y-1">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   First 3 Moves
                 </p>
@@ -746,7 +750,7 @@ export default function App() {
                   {movesDone}/3
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0f172a]/70 p-3.5 space-y-1">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   Ethical Labs
                 </p>
@@ -754,7 +758,7 @@ export default function App() {
                   {ethicalDone}/2
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0f172a]/70 p-3.5 space-y-1">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   Spot the Leak
                 </p>
@@ -762,7 +766,7 @@ export default function App() {
                   {spotLeakDone}/1
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0f172a]/70 p-3.5 space-y-1">
+              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   Quiz
                 </p>
@@ -775,16 +779,16 @@ export default function App() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-4 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400">
               <span>
                 {allCompleted ? 'Date completed:' : 'Snapshot date:'}{' '}
-                <strong className="font-medium text-slate-800 dark:text-slate-200">
+                <strong className="font-medium text-slate-800 dark:text-slate-200 tabular-nums">
                   {displayDate}
                 </strong>
               </span>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 {allCompleted && (
                   <button
                     type="button"
                     onClick={() => setCelebrationCount((count) => count + 1)}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1 min-h-[44px] text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors duration-150 whitespace-nowrap"
                   >
                     <Sparkles className="w-3.5 h-3.5 shrink-0" />
                     <span>Celebrate</span>
@@ -797,15 +801,15 @@ export default function App() {
             </div>
           </div>
 
-          {/* Card Actions Underneath */}
+          {/* Card Actions Underneath (Primary + Tertiary text link) */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <button
               type="button"
               onClick={handleCopySummary}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg text-xs font-medium transition-colors duration-150 whitespace-nowrap ${
                 summaryCopied
-                  ? 'border-emerald-600 bg-emerald-50 text-emerald-700 dark:border-emerald-500 dark:bg-emerald-950/40 dark:text-emerald-300'
-                  : 'border-slate-900 bg-slate-900 text-white hover:bg-slate-800 dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white'
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white'
               }`}
             >
               {summaryCopied ? (
@@ -827,14 +831,14 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleResetAll}
-                    className="px-4 py-2.5 min-h-[42px] rounded-lg bg-rose-600 text-white text-xs font-medium hover:bg-rose-700 transition-colors whitespace-nowrap"
+                    className="px-4 py-2.5 min-h-[44px] rounded-lg bg-rose-600 text-white text-xs font-medium hover:bg-rose-700 transition-colors duration-150 whitespace-nowrap"
                   >
                     Confirm reset
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="px-3 py-2.5 min-h-[42px] rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap"
+                    className="px-2 py-2.5 min-h-[44px] text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-150 whitespace-nowrap"
                   >
                     Cancel
                   </button>
@@ -843,7 +847,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleResetAll}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#141e33] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-1 min-h-[44px] text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors duration-150 whitespace-nowrap"
                 >
                   <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                   <span>Reset progress</span>
@@ -857,8 +861,12 @@ export default function App() {
       {/* Quiet Editorial Footer */}
       <footer className="border-t border-slate-200 dark:border-slate-800 py-8">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-            SessionGuard Academy
+          <p className="inline-flex items-center gap-2 text-sm text-slate-900 dark:text-slate-50">
+            <BrandMark className="w-4 h-4 shrink-0 text-slate-900 dark:text-slate-50" />
+            <span>
+              <span className="font-semibold tracking-tight">SessionGuard</span>{' '}
+              <span className="font-normal text-slate-500 dark:text-slate-400">Academy</span>
+            </span>
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Simulated sandboxes for legal learning only. All progress stays in your browser.

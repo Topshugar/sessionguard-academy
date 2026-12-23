@@ -151,7 +151,10 @@ export function EthicalLabsSection({
   }
 
   return (
-    <section id="labs" className="py-16 sm:py-24 scroll-mt-28">
+    <section
+      id="labs"
+      className="py-10 md:py-16 bg-slate-100/70 dark:bg-[#0b1220] scroll-mt-28"
+    >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
@@ -190,7 +193,7 @@ export function EthicalLabsSection({
                       type="button"
                       onClick={() => setSelectedOrderId(order.id)}
                       aria-pressed={selectedOrderId === order.id}
-                      className={`px-3.5 py-2 min-h-[40px] rounded-lg border text-xs font-medium transition-colors whitespace-nowrap tabular-nums ${
+                      className={`px-3.5 py-2 min-h-[44px] rounded-lg border text-xs font-medium transition-colors duration-150 whitespace-nowrap tabular-nums ${
                         selectedOrderId === order.id
                           ? 'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900'
                           : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-[#0f172a] dark:text-slate-300'
@@ -211,7 +214,7 @@ export function EthicalLabsSection({
                     })
                   }
                   aria-pressed={apiFixed}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg border text-xs font-medium transition-colors duration-150 whitespace-nowrap ${
                     apiFixed
                       ? 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-500 dark:bg-emerald-600'
                       : 'border-slate-300 bg-white text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0f172a] dark:text-slate-100'
@@ -284,7 +287,7 @@ export function EthicalLabsSection({
                 <button
                   type="button"
                   onClick={() => handleCopyReport('bola', BOLA_REPORT_MARKDOWN)}
-                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 self-start ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg border text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 self-start ${
                     copiedId === 'bola'
                       ? 'border-emerald-600 bg-emerald-50 text-emerald-700 dark:border-emerald-500 dark:bg-emerald-950/40 dark:text-emerald-300'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#141e33] dark:text-slate-200 dark:hover:bg-slate-800'
@@ -423,7 +426,7 @@ export function EthicalLabsSection({
                 <button
                   type="button"
                   onClick={() => handleCopyReport('sqli', SQLI_REPORT_MARKDOWN)}
-                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 self-start ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg border text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 self-start ${
                     copiedId === 'sqli'
                       ? 'border-emerald-600 bg-emerald-50 text-emerald-700 dark:border-emerald-500 dark:bg-emerald-950/40 dark:text-emerald-300'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#141e33] dark:text-slate-200 dark:hover:bg-slate-800'
@@ -490,6 +493,13 @@ export function EthicalLabsSection({
                 Tap the exact sign-in / HTTP log line that proves Maya’s active session was hijacked and replayed.
               </p>
             </div>
+            <div className="inline-flex items-center gap-2 self-start shrink-0 rounded-md bg-slate-100 dark:bg-[#0f172a] px-2.5 py-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-400 tabular-nums">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-slate-400 dark:bg-slate-500 motion-safe:animate-pulse"
+              />
+              <span>Captured Sample (5 events)</span>
+            </div>
           </div>
 
           <div className="space-y-2" role="group" aria-label="Simulated sign-in and HTTP log lines">
@@ -504,26 +514,28 @@ export function EthicalLabsSection({
                   type="button"
                   onClick={() => handleSelectLogLine(line.id)}
                   aria-pressed={selected}
-                  className={`w-full text-left rounded-xl border px-3.5 py-3 min-h-[46px] flex items-center gap-3 transition-colors overflow-x-auto ${
+                  className={`w-full text-left rounded-xl border border-l-4 px-3.5 py-3 min-h-[46px] flex items-center gap-3 transition-colors duration-150 motion-reduce:transition-none overflow-x-auto ${
                     isRight
-                      ? 'border-emerald-500 bg-emerald-50 text-emerald-950 dark:border-emerald-500 dark:bg-emerald-950/35 dark:text-emerald-100'
+                      ? 'border-emerald-200 border-l-emerald-500 bg-emerald-50 text-emerald-950 dark:border-emerald-800/80 dark:border-l-emerald-500 dark:bg-emerald-950/35 dark:text-emerald-100'
                       : isWrong
-                        ? 'border-rose-400 bg-rose-50 text-rose-950 dark:border-rose-500 dark:bg-rose-950/30 dark:text-rose-100'
-                        : 'border-slate-200 bg-slate-50/70 text-slate-800 hover:border-slate-300 dark:border-slate-800 dark:bg-[#0f172a] dark:text-slate-200 dark:hover:border-slate-700'
+                        ? 'border-rose-200 border-l-rose-500 bg-rose-50 text-rose-950 dark:border-rose-800/80 dark:border-l-rose-500 dark:bg-rose-950/30 dark:text-rose-100'
+                        : 'border-slate-200 border-l-slate-300 bg-slate-50/70 text-slate-800 hover:bg-slate-100/90 hover:border-slate-300 hover:border-l-slate-500 dark:border-slate-800 dark:border-l-slate-700 dark:bg-[#0f172a] dark:text-slate-200 dark:hover:bg-slate-800/60 dark:hover:border-slate-700 dark:hover:border-l-slate-500'
                   }`}
                 >
                   <span className="font-mono text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">
                     L{line.lineNum}
                   </span>
-                  <span className="font-mono text-xs whitespace-nowrap flex-1">
+                  <span className="font-mono text-xs whitespace-nowrap flex-1 tabular-nums">
                     {line.text}
                   </span>
-                  {isRight && (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  )}
-                  {isWrong && (
-                    <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
-                  )}
+                  <span className="w-4 h-4 shrink-0 flex items-center justify-center" aria-hidden="true">
+                    {isRight && (
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    )}
+                    {isWrong && (
+                      <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                    )}
+                  </span>
                 </button>
               );
             })}

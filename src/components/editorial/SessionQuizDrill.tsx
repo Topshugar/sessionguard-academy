@@ -177,7 +177,7 @@ export function SessionQuizDrill({
   return (
     <section
       id="drill"
-      className="py-16 sm:py-24 border-t border-slate-200 dark:border-slate-800 scroll-mt-28"
+      className="py-10 md:py-16 bg-[#f8fafc] dark:bg-[#0f172a] scroll-mt-28"
     >
       <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
         <div className="space-y-2 max-w-2xl">
@@ -334,7 +334,7 @@ export function SessionQuizDrill({
                     <button
                       type="button"
                       onClick={handleAdvance}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white text-xs font-medium transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white text-xs font-medium transition-colors duration-150 whitespace-nowrap"
                     >
                       <span>
                         {currentIndex + 1 >= TOTAL_QUESTIONS ? 'See Results' : 'Next Question'}
@@ -410,7 +410,7 @@ export function SessionQuizDrill({
               <button
                 type="button"
                 onClick={handleStart}
-                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white text-xs font-medium transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white text-xs font-medium transition-colors duration-150 whitespace-nowrap"
               >
                 <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                 <span>Retake Drill</span>

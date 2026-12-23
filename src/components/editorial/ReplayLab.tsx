@@ -161,7 +161,7 @@ export function ReplayLab({
   return (
     <section
       id="replay-lab"
-      className="py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800 scroll-mt-28"
+      className="py-10 md:py-16 bg-[#f8fafc] dark:bg-[#0f172a] scroll-mt-28"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
         {/* Section Header */}
@@ -270,24 +270,24 @@ export function ReplayLab({
             </dl>
           </div>
 
-          {/* Card 2: Attacker's Browser */}
+          {/* Card 2: Attacker's Browser (strict semantic colors: rose = exposed, emerald = blocked) */}
           <div
-            className={`rounded-2xl border p-5 sm:p-6 flex flex-col justify-between gap-5 transition-colors duration-200 ${
+            className={`rounded-2xl border p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-xs transition-colors duration-150 ${
               attackerActive
-                ? 'border-emerald-400 bg-emerald-50/50 dark:border-emerald-700 dark:bg-emerald-950/20'
+                ? 'border-rose-300 bg-rose-50/60 dark:border-rose-800/80 dark:bg-rose-950/25'
                 : attackerBlocked
-                  ? 'border-rose-300 bg-rose-50/55 dark:border-rose-800/80 dark:bg-rose-950/25'
-                  : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-[#141e33]'
+                  ? 'border-emerald-300 bg-emerald-50/55 dark:border-emerald-800/80 dark:bg-emerald-950/25'
+                  : 'border-slate-200/80 bg-white dark:border-slate-800 dark:bg-[#141e33]'
             }`}
           >
-            <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+            <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-200/70 dark:border-slate-800">
               <div className="flex items-center gap-2.5 min-w-0">
                 <ShieldAlert
                   className={`w-5 h-5 shrink-0 ${
                     attackerBlocked
-                      ? 'text-rose-600 dark:text-rose-400'
+                      ? 'text-emerald-600 dark:text-emerald-400'
                       : attackerActive
-                        ? 'text-emerald-700 dark:text-emerald-400'
+                        ? 'text-rose-600 dark:text-rose-400'
                         : 'text-slate-500 dark:text-slate-400'
                   }`}
                   strokeWidth={1.8}
@@ -303,15 +303,15 @@ export function ReplayLab({
               <span
                 className={`inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap shrink-0 ${
                   attackerActive
-                    ? 'text-emerald-700 dark:text-emerald-400'
+                    ? 'text-rose-600 dark:text-rose-400'
                     : attackerBlocked
-                      ? 'text-rose-600 dark:text-rose-400'
+                      ? 'text-emerald-700 dark:text-emerald-400'
                       : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
                 {attackerActive ? (
                   <>
-                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    <AlertTriangle className="w-4 h-4 shrink-0" />
                     <span>Still Logged In</span>
                   </>
                 ) : attackerBlocked ? (
@@ -328,25 +328,25 @@ export function ReplayLab({
             <div className="space-y-4">
               {/* Simulated Inbox Preview */}
               <div
-                className={`rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs ${
+                className={`rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs transition-colors duration-150 ${
                   attackerActive
-                    ? 'border-emerald-300 bg-white dark:border-emerald-800 dark:bg-[#0f172a] text-slate-900 dark:text-slate-100'
+                    ? 'bg-white dark:bg-[#0f172a] text-rose-700 dark:text-rose-300'
                     : attackerBlocked
-                      ? 'border-rose-300 bg-white dark:border-rose-900 dark:bg-[#0f172a] text-rose-700 dark:text-rose-300'
-                      : 'border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#0f172a] text-slate-500 dark:text-slate-400'
+                      ? 'bg-white dark:bg-[#0f172a] text-emerald-700 dark:text-emerald-300'
+                      : 'bg-slate-50 dark:bg-[#0f172a] text-slate-500 dark:text-slate-400'
                 }`}
               >
                 <span className="inline-flex items-center gap-2 font-medium">
                   <Mail className="w-3.5 h-3.5 shrink-0" />
                   <span>
                     {attackerActive
-                      ? 'Inbox accessible'
+                      ? 'Inbox accessible (exposed)'
                       : attackerBlocked
                         ? '401 Unauthorized — Session Killed'
                         : 'Inbox locked — no cookie yet'}
                   </span>
                 </span>
-                <span className="font-mono text-[11px] shrink-0">
+                <span className="font-mono text-[11px] shrink-0 tabular-nums">
                   {attackerActive
                     ? '200 OK'
                     : attackerBlocked
@@ -359,18 +359,18 @@ export function ReplayLab({
               <dl className="grid grid-cols-2 gap-x-4 text-xs">
                 <div>
                   <dt className="text-slate-500 dark:text-slate-400">Copied cookie</dt>
-                  <dd className="font-mono mt-0.5 text-slate-900 dark:text-slate-100">
+                  <dd className="font-mono mt-0.5 text-slate-900 dark:text-slate-100 tabular-nums">
                     {cookieStolen ? (
                       <>
                         sid_9f2a{' '}
                         <span
                           className={
                             tokensValid
-                              ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-rose-600 dark:text-rose-400'
+                              ? 'text-rose-600 dark:text-rose-400'
+                              : 'text-emerald-700 dark:text-emerald-400'
                           }
                         >
-                          ({tokensValid ? 'accepted' : '401'})
+                          ({tokensValid ? 'exposed' : 'blocked'})
                         </span>
                       </>
                     ) : (
@@ -380,18 +380,18 @@ export function ReplayLab({
                 </div>
                 <div>
                   <dt className="text-slate-500 dark:text-slate-400">Copied refresh token</dt>
-                  <dd className="font-mono mt-0.5 text-slate-900 dark:text-slate-100">
+                  <dd className="font-mono mt-0.5 text-slate-900 dark:text-slate-100 tabular-nums">
                     {cookieStolen ? (
                       <>
                         rt_8841{' '}
                         <span
                           className={
                             tokensValid
-                              ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-rose-600 dark:text-rose-400'
+                              ? 'text-rose-600 dark:text-rose-400'
+                              : 'text-emerald-700 dark:text-emerald-400'
                           }
                         >
-                          ({tokensValid ? 'accepted' : '401'})
+                          ({tokensValid ? 'exposed' : 'blocked'})
                         </span>
                       </>
                     ) : (
@@ -447,16 +447,16 @@ export function ReplayLab({
           <button
             type="button"
             onClick={handleResetLab}
-            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-1 min-h-[44px] text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors duration-150 whitespace-nowrap"
           >
             <RotateCcw className="w-3.5 h-3.5 shrink-0" />
             <span>Reset Lab</span>
           </button>
         </div>
 
-        {/* Compact 3-Line Event Log & Role Lens Note */}
+        {/* Compact 3-Line Event Log & Role Lens Note (tonal surfaces, no heavy nested borders) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          <div className="lg:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b1220] p-4 space-y-2">
+          <div className="lg:col-span-7 rounded-xl bg-slate-100/80 dark:bg-[#0b1220] p-4 space-y-2">
             <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
               Event log (latest 3 changes)
             </p>
@@ -466,7 +466,7 @@ export function ReplayLab({
                   entry.tone === 'danger'
                     ? 'text-rose-600 dark:text-rose-400'
                     : entry.tone === 'warning'
-                      ? 'text-rose-700 dark:text-rose-300'
+                      ? 'text-amber-700 dark:text-amber-400'
                       : entry.tone === 'safe'
                         ? 'text-emerald-700 dark:text-emerald-400'
                         : 'text-slate-600 dark:text-slate-300';
@@ -482,7 +482,7 @@ export function ReplayLab({
             </ul>
           </div>
 
-          <div className="lg:col-span-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141e33] p-4 space-y-1.5 flex flex-col justify-center">
+          <div className="lg:col-span-5 rounded-xl bg-white dark:bg-[#141e33] border border-slate-200/70 dark:border-slate-800 p-4 space-y-1.5 flex flex-col justify-center">
             <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
               {lensNote.heading}
             </p>
@@ -492,37 +492,31 @@ export function ReplayLab({
           </div>
         </div>
 
-        {/* Real-World Edge Case Micro-Toggle */}
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#141e33]/80 overflow-hidden">
+        {/* Real-World Edge Case Tertiary Disclosure Link */}
+        <div className="space-y-2">
           <button
             type="button"
             onClick={() => setEdgeCaseOpen((prev) => !prev)}
             aria-expanded={edgeCaseOpen}
-            className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors duration-150"
           >
-            <span className="inline-flex items-center gap-2">
-              <span className="font-semibold text-slate-900 dark:text-slate-100">
-                Real-World Edge Case
-              </span>
-              {roleLens === 'pentester' && (
-                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                  · Pentester depth
-                </span>
-              )}
-            </span>
             <ChevronDown
-              className={`w-4 h-4 text-slate-500 transition-transform duration-150 shrink-0 ${
+              className={`w-3.5 h-3.5 transition-transform duration-150 shrink-0 ${
                 edgeCaseOpen ? 'rotate-180' : ''
               }`}
             />
+            <span>Real-World Edge Case</span>
+            {roleLens === 'pentester' && (
+              <span className="text-[11px] font-mono opacity-80">· Pentester depth</span>
+            )}
           </button>
           {edgeCaseOpen && (
-            <div className="px-4 pb-4 pt-1 border-t border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="pl-5 border-l-2 border-slate-300 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
               <strong className="font-semibold text-slate-900 dark:text-slate-100">
                 Stateless 24-hour JWTs with no revocation list:{' '}
               </strong>
               If an app validates self-contained JWTs locally without checking a server-side denylist or token-version claim, even clicking <em>Revoke Sessions</em> will not stop replay until that 24-hour JWT expires. Pair short access-token TTLs (5–15 min) with server-side revocation checks on sensitive actions.
-            </div>
+            </p>
           )}
         </div>
       </div>

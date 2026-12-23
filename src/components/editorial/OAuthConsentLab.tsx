@@ -75,7 +75,7 @@ export function OAuthConsentLab({
   return (
     <section
       id="oauth"
-      className="py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800 scroll-mt-28"
+      className="py-10 md:py-16 bg-[#f8fafc] dark:bg-[#0f172a] scroll-mt-28"
     >
       <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
         <div className="space-y-2 max-w-2xl">
@@ -123,7 +123,7 @@ export function OAuthConsentLab({
                 return (
                   <li
                     key={item.id}
-                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0f172a]/60 p-4 flex items-start gap-3.5"
+                    className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-4 flex items-start gap-3.5"
                   >
                     <Icon className="w-4 h-4 text-slate-500 dark:text-slate-400 mt-0.5 shrink-0" />
                     <div className="space-y-1 min-w-0">

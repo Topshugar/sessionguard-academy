@@ -113,7 +113,7 @@ export function PlaygroundSection({
   return (
     <section
       id="playground"
-      className="py-16 sm:py-24 border-b border-slate-200 dark:border-slate-800 scroll-mt-28"
+      className="py-10 md:py-16 bg-slate-100/70 dark:bg-[#0b1220] scroll-mt-28"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         <div className="space-y-2 max-w-2xl">
@@ -128,12 +128,12 @@ export function PlaygroundSection({
           </p>
         </div>
 
-        {/* Compact Single-Line Synced Status Bar */}
+        {/* Compact Single-Line Synced Status Bar (tonal, no nested box soup) */}
         <div
-          className={`rounded-xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-colors duration-150 ${
+          className={`rounded-xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 transition-colors duration-150 ${
             controlMode === 'after'
-              ? 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-800/80 dark:bg-emerald-950/25'
-              : 'border-rose-200 bg-rose-50/60 dark:border-rose-900/70 dark:bg-rose-950/20'
+              ? 'bg-emerald-50/90 dark:bg-emerald-950/35'
+              : 'bg-rose-50/80 dark:bg-rose-950/25'
           }`}
         >
           <div className="flex items-center gap-2 text-xs sm:text-sm min-w-0">
@@ -154,13 +154,13 @@ export function PlaygroundSection({
             </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() =>
                 onChangeControlMode(controlMode === 'after' ? 'before' : 'after')
               }
-              className="px-3 py-1.5 min-h-[36px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#141e33] text-xs font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+              className="px-3.5 min-h-[44px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#141e33] text-xs font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-150 whitespace-nowrap"
             >
               {controlMode === 'after' ? 'Switch to Before' : 'Switch to After'}
             </button>
@@ -168,7 +168,7 @@ export function PlaygroundSection({
               type="button"
               onClick={onResetDemo}
               aria-label="Reset demo"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1 px-1 min-h-[44px] text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-150 whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5 shrink-0" />
               <span>Reset</span>
@@ -341,32 +341,26 @@ export function PlaygroundSection({
                 {shieldLens.note}
               </p>
 
-              {/* Real-World Edge Case Micro-Toggle */}
-              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0f172a]/70 overflow-hidden">
+              {/* Real-World Edge Case Tertiary Disclosure Link */}
+              <div className="space-y-1.5">
                 <button
                   type="button"
                   onClick={() => setEdgeCaseOpen((prev) => !prev)}
                   aria-expanded={edgeCaseOpen}
-                  className="w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left text-[11px] font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors duration-150"
                 >
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="font-semibold text-slate-900 dark:text-slate-100">
-                      Real-World Edge Case
-                    </span>
-                    {roleLens === 'pentester' && (
-                      <span className="font-mono text-slate-500 dark:text-slate-400">
-                        · Pentester depth
-                      </span>
-                    )}
-                  </span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-150 shrink-0 ${
+                    className={`w-3.5 h-3.5 transition-transform duration-150 shrink-0 ${
                       edgeCaseOpen ? 'rotate-180' : ''
                     }`}
                   />
+                  <span>Real-World Edge Case</span>
+                  {roleLens === 'pentester' && (
+                    <span className="font-mono text-[11px] opacity-80">· Pentester depth</span>
+                  )}
                 </button>
                 {edgeCaseOpen && (
-                  <p className="px-3 pb-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="pl-4 border-l-2 border-slate-300 dark:border-slate-700 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
                     <strong className="font-semibold text-slate-900 dark:text-slate-100">
                       SameSite=Lax still allows top-level GET navigation CSRF:{' '}
                     </strong>
@@ -378,7 +372,7 @@ export function PlaygroundSection({
           </div>
 
           {/* Sandbox B: First 3 Moves Game */}
-          <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141e33] p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-7 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#141e33] p-6 sm:p-7 shadow-xs flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1">
@@ -394,7 +388,7 @@ export function PlaygroundSection({
                   <button
                     type="button"
                     onClick={onResetMoves}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 whitespace-nowrap shrink-0 min-h-[36px]"
+                    className="inline-flex items-center gap-1.5 px-1 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px]"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Reset</span>

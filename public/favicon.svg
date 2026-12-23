@@ -1,0 +1,21 @@
+<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    :root { color: #0f172a; }
+    @media (prefers-color-scheme: dark) {
+      :root { color: #f8fafc; }
+    }
+  </style>
+  <path
+    d="M14 5H7C5.89543 5 5 5.89543 5 7V21"
+    stroke="currentColor"
+    stroke-width="3"
+    stroke-linecap="square"
+  />
+  <path
+    d="M18 27H25C26.1046 27 27 26.1046 27 25V11"
+    stroke="currentColor"
+    stroke-width="3"
+    stroke-linecap="square"
+  />
+  <rect x="12.5" y="12.5" width="7" height="7" rx="1.5" fill="currentColor" />
+</svg>

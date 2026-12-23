@@ -53,11 +53,11 @@ export function SectionJumpBar() {
 
   return (
     <div
-      className="sticky top-16 z-30 border-b border-slate-200 dark:border-slate-800 bg-[#f8fafc]/95 dark:bg-[#0f172a]/95 backdrop-blur-md"
+      className="sticky top-14 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-[#f8fafc]/95 dark:bg-[#0f172a]/95 backdrop-blur-md"
       aria-label="Quick section navigation"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-8 h-12 flex items-center">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full py-1">
+        <div className="flex items-center gap-1 overflow-x-auto no-scrollbar w-full">
           {JUMP_SECTIONS.map((item) => {
             const active = activeId === item.id;
             return (
@@ -66,10 +66,10 @@ export function SectionJumpBar() {
                 type="button"
                 onClick={() => handleJump(item.id)}
                 aria-current={active ? 'location' : undefined}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                className={`px-3 min-h-[44px] rounded-full text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 inline-flex items-center ${
                   active
-                    ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/80'
+                    ? 'text-slate-900 dark:text-slate-50 font-semibold underline decoration-2 underline-offset-[10px]'
+                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                 }`}
               >
                 {item.label}

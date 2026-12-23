@@ -100,7 +100,7 @@ export function StoryWalkthrough({
   return (
     <section
       id="story"
-      className="py-16 sm:py-24 border-b border-slate-200 dark:border-slate-800 scroll-mt-28"
+      className="py-10 md:py-16 bg-slate-100/70 dark:bg-[#0b1220] scroll-mt-28"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
@@ -122,7 +122,7 @@ export function StoryWalkthrough({
               onClick={handleToggleListen}
               aria-pressed={isSpeaking}
               aria-label={isSpeaking ? 'Stop reading active story step' : 'Listen to active story step'}
-              className={`inline-flex items-center justify-center gap-2 px-3.5 py-2 min-h-[40px] rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 self-start md:self-auto ${
+              className={`inline-flex items-center justify-center gap-2 px-3.5 py-2 min-h-[44px] rounded-lg border text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 self-start md:self-auto ${
                 isSpeaking
                   ? 'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#141e33] dark:text-slate-200 dark:hover:bg-slate-800'
@@ -208,7 +208,7 @@ export function StoryWalkthrough({
         {/* Active Story Card */}
         <article
           ref={activeCardRef}
-          className={`rounded-2xl border p-6 sm:p-8 space-y-7 transition-colors duration-200 scroll-mt-28 ${
+          className={`rounded-2xl border p-6 sm:p-8 space-y-6 shadow-xs transition-colors duration-150 scroll-mt-28 ${
             isFixed
               ? 'border-emerald-300 bg-emerald-50/50 dark:border-emerald-800/80 dark:bg-emerald-950/20'
               : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-[#141e33]'

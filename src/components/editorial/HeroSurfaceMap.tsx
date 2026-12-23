@@ -32,11 +32,11 @@ export function HeroSurfaceMap({ roleLens }: HeroSurfaceMapProps) {
   return (
     <section
       id="surfaces"
-      className="pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200 dark:border-slate-800 scroll-mt-20"
+      className="py-10 md:py-16 bg-[#f8fafc] dark:bg-[#0f172a] scroll-mt-28"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         {/* Hero Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
             <h1 className="text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.08] font-semibold tracking-tight text-slate-900 dark:text-slate-50 [text-wrap:balance]">
               Stop memorizing checklists. Learn how sessions actually break.
@@ -49,7 +49,7 @@ export function HeroSurfaceMap({ roleLens }: HeroSurfaceMapProps) {
             <div className="pt-1">
               <a
                 href="#story"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-200 transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-200 transition-colors duration-150 whitespace-nowrap"
               >
                 <span>Read the 60-second story</span>
                 <ArrowDown className="w-4 h-4" />
@@ -59,7 +59,7 @@ export function HeroSurfaceMap({ roleLens }: HeroSurfaceMapProps) {
 
           {/* Interactive 4-Surface Hub */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141e33] p-5 sm:p-7 space-y-5">
+            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#141e33] p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                 <span>Where attacks actually happen</span>
                 <span>Tap any surface</span>
@@ -114,10 +114,10 @@ export function HeroSurfaceMap({ roleLens }: HeroSurfaceMapProps) {
           </div>
         </div>
 
-        {/* Selected Surface Lens-Aware Spotlight */}
+        {/* Selected Surface Lens-Aware Spotlight (open tonal surface, no box soup) */}
         <div
           key={`${active.id}-${roleLens}`}
-          className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141e33] p-6 sm:p-8 space-y-6 transition-opacity duration-200"
+          className="pt-8 border-t border-slate-200/80 dark:border-slate-800 space-y-6 transition-opacity duration-150"
         >
           <div className="space-y-2 max-w-3xl">
             <p className="text-xs font-medium text-rose-600 dark:text-rose-400">
