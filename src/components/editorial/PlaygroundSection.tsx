@@ -1,22 +1,19 @@
-import { CheckCircle2, RotateCcw, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { CheckCircle2, ChevronDown, Lock, RotateCcw, ShieldAlert, ShieldCheck } from 'lucide-react';
 import {
   COOKIE_SHIELD_LENSES,
   FIRST_MOVES_SCENARIOS,
   ROLE_LENS_OPTIONS,
 } from '../../data/redesign';
-import { ControlMode, RoleLens } from '../../lib/redesignStorage';
+import { ControlMode, CookieShieldState, RoleLens } from '../../lib/redesignStorage';
 
 interface PlaygroundSectionProps {
   roleLens: RoleLens;
   controlMode: ControlMode;
   onChangeControlMode: (mode: ControlMode) => void;
   onResetDemo: () => void;
-  cookieShield: {
-    hideFromScripts: boolean;
-    httpsOnly: boolean;
-    blockCrossSite: boolean;
-  };
-  onToggleShield: (key: 'hideFromScripts' | 'httpsOnly' | 'blockCrossSite') => void;
+  cookieShield: CookieShieldState;
+  onToggleShield: (key: keyof CookieShieldState) => void;
   moveAnswers: Record<string, string>;
   onAnswerMove: (scenarioId: string, optionId: string) => void;
   onResetMoves: () => void;
@@ -33,14 +30,23 @@ export function PlaygroundSection({
   onAnswerMove,
   onResetMoves,
 }: PlaygroundSectionProps) {
+  const [edgeCaseOpen, setEdgeCaseOpen] = useState(roleLens === 'pentester');
+
+  useEffect(() => {
+    if (roleLens === 'pentester') {
+      setEdgeCaseOpen(true);
+    }
+  }, [roleLens]);
+
   const shieldLens = COOKIE_SHIELD_LENSES[roleLens];
   const activeLensMeta =
     ROLE_LENS_OPTIONS.find((opt) => opt.id === roleLens) ?? ROLE_LENS_OPTIONS[0];
   const switches: {
-    key: 'hideFromScripts' | 'httpsOnly' | 'blockCrossSite';
+    key: keyof CookieShieldState;
     title: string;
     subtitle: string;
     techLabel: string;
+    bossLevel?: boolean;
   }[] = [
     {
       key: 'hideFromScripts',
@@ -60,29 +66,43 @@ export function PlaygroundSection({
       subtitle: 'Keep other websites from silently submitting requests as you.',
       techLabel: 'SameSite',
     },
+    {
+      key: 'deviceBound',
+      title: 'Device-Bound / Short Lifetime',
+      subtitle: 'Bind to device & rotate fast (DPoP / DBSC) with a hardware key.',
+      techLabel: 'DPoP / DBSC',
+      bossLevel: true,
+    },
   ];
 
+  const firstThreeOn =
+    cookieShield.hideFromScripts &&
+    cookieShield.httpsOnly &&
+    cookieShield.blockCrossSite;
   const activeCount = switches.filter((s) => cookieShield[s.key]).length;
-  const percent = Math.round((activeCount / 3) * 100);
-  const allProtected = activeCount === 3;
+  const percent = Math.round((activeCount / 4) * 100);
+  const allProtected = activeCount === 4;
+  const diskTheftGap = firstThreeOn && !cookieShield.deviceBound;
 
-  const meterLabel =
-    activeCount === 3
-      ? 'Protected'
-      : activeCount === 2
-        ? 'Almost there'
-        : activeCount === 1
-          ? 'Still exposed'
-          : 'Wide open';
-
-  const meterTone =
-    activeCount === 3
-      ? 'text-emerald-700 dark:text-emerald-400'
+  const meterLabel = allProtected
+    ? '4 / 4 — Hardened Against Replay'
+    : diskTheftGap
+      ? '3 / 4 — Vulnerable to Disk Theft'
       : activeCount === 0
-        ? 'text-rose-600 dark:text-rose-400'
-        : 'text-rose-600 dark:text-rose-400';
+        ? '0 / 4 — Wide open'
+        : `${activeCount} / 4 — Exposed`;
 
-  const barTone = allProtected ? 'bg-emerald-600 dark:bg-emerald-500' : 'bg-rose-600 dark:bg-rose-500';
+  const meterTone = allProtected
+    ? 'text-emerald-700 dark:text-emerald-400'
+    : diskTheftGap
+      ? 'text-amber-700 dark:text-amber-400'
+      : 'text-rose-600 dark:text-rose-400';
+
+  const barTone = allProtected
+    ? 'bg-emerald-600 dark:bg-emerald-500'
+    : diskTheftGap
+      ? 'bg-amber-500 dark:bg-amber-400'
+      : 'bg-rose-600 dark:bg-rose-500';
 
   const correctMoves = FIRST_MOVES_SCENARIOS.filter((scenario) => {
     const picked = moveAnswers[scenario.id];
@@ -93,7 +113,7 @@ export function PlaygroundSection({
   return (
     <section
       id="playground"
-      className="py-16 sm:py-24 border-b border-slate-200 dark:border-slate-800 scroll-mt-20"
+      className="py-16 sm:py-24 border-b border-slate-200 dark:border-slate-800 scroll-mt-28"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         <div className="space-y-2 max-w-2xl">
@@ -104,7 +124,7 @@ export function PlaygroundSection({
             Feel how defenses work—in plain English
           </h2>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            No giant dashboards. Compare blunt defaults against session-aware controls, flip three switches on the left, then make three quick calls on the right.
+            No giant dashboards. Compare blunt defaults against session-aware controls, flip four switches on the left, then make three quick calls on the right.
           </p>
         </div>
 
@@ -165,17 +185,17 @@ export function PlaygroundSection({
                   Cookie Shield
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400">
-                  Flip these three protections to see if an attacker can steal your session.
+                  Flip all four protections—including the Boss Level hardware binding toggle—to stop replay attacks.
                 </p>
               </div>
 
               {/* Live Visual Meter */}
               <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0f172a] p-4 space-y-3">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs text-slate-600 dark:text-slate-400">
-                    Can an attacker steal this session?
+                    Session defense status
                   </span>
-                  <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${meterTone}`}>
+                  <span className={`inline-flex items-center gap-1.5 text-xs font-semibold tabular-nums ${meterTone}`}>
                     {allProtected ? (
                       <ShieldCheck className="w-4 h-4 shrink-0" />
                     ) : (
@@ -198,16 +218,10 @@ export function PlaygroundSection({
                     style={{ width: `${Math.max(8, percent)}%` }}
                   />
                 </div>
-
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed tabular-nums">
-                  {allProtected
-                    ? '3 of 3 shields active. Scripts, plain HTTP, and cross-site tricks are all blocked.'
-                    : `${activeCount} of 3 shields active. Turn on every switch to close the easy gaps.`}
-                </p>
               </div>
 
-              {/* 3 Plain-English Switches */}
-              <div className="space-y-3">
+              {/* 4 Plain-English Switches */}
+              <div className="space-y-2.5">
                 {switches.map((item) => {
                   const on = cookieShield[item.key];
                   return (
@@ -216,15 +230,20 @@ export function PlaygroundSection({
                       type="button"
                       onClick={() => onToggleShield(item.key)}
                       aria-pressed={on}
-                      className={`w-full text-left rounded-xl border p-4 min-h-[72px] flex items-center justify-between gap-4 transition-colors duration-150 ${
+                      className={`w-full text-left rounded-xl border p-3.5 min-h-[68px] flex items-center justify-between gap-4 transition-colors duration-150 ${
                         on
                           ? 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-800 dark:bg-emerald-950/30'
-                          : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-[#0f172a] dark:hover:border-slate-700'
+                          : item.bossLevel
+                            ? 'border-slate-300 bg-slate-50/80 hover:border-slate-400 dark:border-slate-700 dark:bg-[#0f172a] dark:hover:border-slate-600'
+                            : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-[#0f172a] dark:hover:border-slate-700'
                       }`}
                     >
                       <div className="space-y-0.5 min-w-0">
-                        <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">
-                          {item.title}
+                        <p className="text-sm font-semibold text-slate-900 dark:text-slate-50 flex items-center gap-1.5">
+                          {item.bossLevel && (
+                            <Lock className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
+                          )}
+                          <span>{item.title}</span>
                         </p>
                         <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                           {item.subtitle}
@@ -242,23 +261,119 @@ export function PlaygroundSection({
                         >
                           <span className="w-5 h-5 rounded-full bg-white shadow-sm block" />
                         </span>
-                        <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
-                          {item.techLabel}
+                        <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                          {item.bossLevel ? 'Boss · DPoP' : item.techLabel}
                         </span>
                       </div>
                     </button>
                   );
                 })}
               </div>
+
+              {/* Crisp How It Was Done vs. How to Protect Comparison Below Switches */}
+              <div
+                className={`rounded-xl border p-4 space-y-3 transition-colors duration-150 ${
+                  allProtected
+                    ? 'border-emerald-300 bg-emerald-50/50 dark:border-emerald-800/80 dark:bg-emerald-950/20'
+                    : diskTheftGap
+                      ? 'border-amber-300 bg-amber-50/60 dark:border-amber-800/80 dark:bg-amber-950/20'
+                      : 'border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#0f172a]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80 dark:border-slate-800">
+                  <span className="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                    Attack vs. Defense
+                  </span>
+                  <span
+                    className={`inline-flex items-center gap-1 text-xs font-semibold ${meterTone}`}
+                  >
+                    {allProtected ? (
+                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                    ) : (
+                      <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+                    )}
+                    <span>
+                      {allProtected
+                        ? 'Hardened Against Replay'
+                        : diskTheftGap
+                          ? 'Vulnerable to Disk Theft'
+                          : activeCount === 0
+                            ? 'Wide Open'
+                            : 'Partially Exposed'}
+                    </span>
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
+                  <div className="space-y-1">
+                    <p className="font-semibold text-rose-600 dark:text-rose-400">
+                      How It Was Done
+                    </p>
+                    <p className="text-slate-600 dark:text-slate-300">
+                      {cookieShield.deviceBound
+                        ? 'Infostealers still try reading the cookie file on disk—but the copied text lacks the laptop’s hardware key.'
+                        : diskTheftGap
+                          ? 'Infostealers read the browser’s cookie database straight from disk—bypassing browser header flags completely.'
+                          : 'Scripts, plain HTTP links, or local malware grab an unprotected cookie and replay it from any machine.'}
+                    </p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="font-semibold text-emerald-700 dark:text-emerald-400">
+                      How to Protect
+                    </p>
+                    <p className="text-slate-600 dark:text-slate-300">
+                      {cookieShield.deviceBound
+                        ? 'Short-lived rotated tokens bound to device hardware keys make a copied cookie useless on another machine.'
+                        : diskTheftGap
+                          ? 'Enable Device-Bound / Short Lifetime (DPoP / DBSC) so stolen cookies cannot replay off this device.'
+                          : 'Turn on HttpOnly, Secure, SameSite, and hardware-bound short-lived token rotation on every session.'}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1 text-xs text-slate-600 dark:text-slate-400">
+            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3 text-xs text-slate-600 dark:text-slate-400">
               <p>
                 <span className="font-semibold text-slate-900 dark:text-slate-200">
                   {shieldLens.heading}:{' '}
                 </span>
                 {shieldLens.note}
               </p>
+
+              {/* Real-World Edge Case Micro-Toggle */}
+              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0f172a]/70 overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setEdgeCaseOpen((prev) => !prev)}
+                  aria-expanded={edgeCaseOpen}
+                  className="w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left text-[11px] font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="font-semibold text-slate-900 dark:text-slate-100">
+                      Real-World Edge Case
+                    </span>
+                    {roleLens === 'pentester' && (
+                      <span className="font-mono text-slate-500 dark:text-slate-400">
+                        · Pentester depth
+                      </span>
+                    )}
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-150 shrink-0 ${
+                      edgeCaseOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {edgeCaseOpen && (
+                  <p className="px-3 pb-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+                    <strong className="font-semibold text-slate-900 dark:text-slate-100">
+                      SameSite=Lax still allows top-level GET navigation CSRF:{' '}
+                    </strong>
+                    Clicking a link from another site still sends a <code className="font-mono">Lax</code> cookie on top-level <code className="font-mono">GET</code> requests. State-changing actions (delete, transfer, approve) must never run on <code className="font-mono">GET</code>—require <code className="font-mono">POST/PUT/DELETE</code> plus CSRF protection.
+                  </p>
+                )}
+              </div>
             </div>
           </div>
 

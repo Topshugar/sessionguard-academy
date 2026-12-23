@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowRight,
@@ -32,6 +32,7 @@ export function StoryWalkthrough({
 }: StoryWalkthroughProps) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const activeCardRef = useRef<HTMLElement>(null);
   const [speechSupported] = useState(() => {
     return (
       typeof window !== 'undefined' &&
@@ -39,6 +40,13 @@ export function StoryWalkthrough({
       typeof window.SpeechSynthesisUtterance !== 'undefined'
     );
   });
+
+  const selectStep = useCallback((nextIdx: number) => {
+    setActiveIdx(nextIdx);
+    window.requestAnimationFrame(() => {
+      activeCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, []);
 
   const current = STORY_STEPS[activeIdx];
   const isFixed = Boolean(fixes[current.id]);
@@ -92,7 +100,7 @@ export function StoryWalkthrough({
   return (
     <section
       id="story"
-      className="py-16 sm:py-24 border-b border-slate-200 dark:border-slate-800 scroll-mt-20"
+      className="py-16 sm:py-24 border-b border-slate-200 dark:border-slate-800 scroll-mt-28"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
@@ -154,7 +162,7 @@ export function StoryWalkthrough({
                   type="button"
                   role="tab"
                   aria-selected={selected}
-                  onClick={() => setActiveIdx(idx)}
+                  onClick={() => selectStep(idx)}
                   className={`flex-1 text-left rounded-xl border p-4 min-h-[96px] flex flex-col justify-between gap-3 transition-colors duration-150 ${
                     selected
                       ? fixed
@@ -199,7 +207,8 @@ export function StoryWalkthrough({
 
         {/* Active Story Card */}
         <article
-          className={`rounded-2xl border p-6 sm:p-8 space-y-7 transition-colors duration-200 ${
+          ref={activeCardRef}
+          className={`rounded-2xl border p-6 sm:p-8 space-y-7 transition-colors duration-200 scroll-mt-28 ${
             isFixed
               ? 'border-emerald-300 bg-emerald-50/50 dark:border-emerald-800/80 dark:bg-emerald-950/20'
               : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-[#141e33]'
@@ -286,7 +295,7 @@ export function StoryWalkthrough({
             <button
               type="button"
               disabled={activeIdx === 0}
-              onClick={() => setActiveIdx((prev) => Math.max(0, prev - 1))}
+              onClick={() => selectStep(Math.max(0, activeIdx - 1))}
               className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -300,7 +309,7 @@ export function StoryWalkthrough({
             <button
               type="button"
               disabled={activeIdx === STORY_STEPS.length - 1}
-              onClick={() => setActiveIdx((prev) => Math.min(STORY_STEPS.length - 1, prev + 1))}
+              onClick={() => selectStep(Math.min(STORY_STEPS.length - 1, activeIdx + 1))}
               className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               <span>Next step</span>

@@ -564,3 +564,254 @@ export const ETHICAL_LAB_LENSES: {
     },
   },
 };
+
+export interface GlossaryTerm {
+  id: string;
+  term: string;
+  definition: string;
+  abused: string;
+  defend: string;
+}
+
+export const GLOSSARY_TERMS: GlossaryTerm[] = [
+  {
+    id: 'session-cookie',
+    term: 'Session Cookie',
+    definition:
+      'A tiny pass stored by your browser after you sign in so apps remember you without asking for your password on every click.',
+    abused: 'Copied by rogue extensions or infostealers and replayed from another device to skip MFA.',
+    defend: 'Set HttpOnly, Secure, SameSite, keep lifetimes short, and revoke on suspicion.',
+  },
+  {
+    id: 'refresh-token',
+    term: 'Refresh Token',
+    definition:
+      'A longer-lived credential that quietly mints fresh access tokens in the background so you stay signed in across days.',
+    abused: 'Even after a password reset, a stolen refresh token can keep generating new sessions.',
+    defend: 'Rotate refresh tokens on every use and revoke the entire token family during sign-out.',
+  },
+  {
+    id: 'idp',
+    term: 'IdP (Identity Provider)',
+    definition:
+      'The central login hub (like Entra ID, Okta, or Google Workspace) that checks who you are and hands out app sessions.',
+    abused: 'Attackers race to keep stolen IdP tokens alive so they can hop into email, chat, and cloud drives.',
+    defend: 'Enforce Conditional Access, compliant devices, and global IdP session revocation first.',
+  },
+  {
+    id: 'infostealer',
+    term: 'Infostealer',
+    definition:
+      'Lightweight malware disguised as a crack, installer, or helper tool that scoops up browser cookies, passwords, and tokens.',
+    abused: 'Reads the browser’s cookie database straight from disk in seconds, bypassing header flags.',
+    defend: 'Block unsigned downloads, remove standing admin rights, and isolate endpoints via EDR.',
+  },
+  {
+    id: 'bola-idor',
+    term: 'BOLA / IDOR',
+    definition:
+      'A missing authorization check where an API hands back another user’s record simply because someone changed an ID in the URL.',
+    abused: 'A logged-in user swaps an order or ticket number (e.g., 101 → 102) to read someone else’s data.',
+    defend: 'Verify record ownership server-side on every request and return 403 Forbidden on mismatch.',
+  },
+  {
+    id: 'dpop-dbsc',
+    term: 'DPoP / DBSC (Device-Bound Tokens)',
+    definition:
+      'Modern standards that tie short-lived session tokens to a cryptographic key sealed inside your laptop’s hardware chip.',
+    abused: 'Without device binding, any copied bearer token works equally well on an attacker’s machine.',
+    defend: 'Enable hardware-bound proof-of-possession and fast rotation so stolen text fails off-device.',
+  },
+  {
+    id: 'asn',
+    term: 'ASN (Autonomous System Number)',
+    definition:
+      'The unique network ID belonging to an ISP, mobile carrier, or cloud host that shows where traffic is actually coming from.',
+    abused: 'Replayed sessions often jump abruptly from a home/office ASN to a rented cloud or proxy ASN.',
+    defend: 'Alert on sudden mid-session ASN changes and trigger step-up checks or immediate revocation.',
+  },
+];
+
+export interface DrillQuestion {
+  id: string;
+  number: string;
+  topic: string;
+  prompt: string;
+  options: { id: string; label: string }[];
+  correctOptionId: string;
+  keyFix: string;
+  lenses: Record<RoleLens, { howItBreaks: string; howToProtect: string }>;
+}
+
+export const SESSION_DRILL_QUESTIONS: DrillQuestion[] = [
+  {
+    id: 'q1-reset',
+    number: '01',
+    topic: 'Password Reset Gap',
+    prompt: 'After a user’s session cookie is stolen, why does resetting only their password often fail?',
+    options: [
+      { id: 'a', label: 'The browser automatically emails the new password to the attacker.' },
+      { id: 'b', label: 'Existing session cookies and refresh tokens can stay valid after the reset.' },
+      { id: 'c', label: 'Passwords expire only after 30 days by default.' },
+      { id: 'd', label: 'MFA blocks password resets from working.' },
+    ],
+    correctOptionId: 'b',
+    keyFix: 'Revoke all active IdP sessions and refresh-token families before resetting the password.',
+    lenses: {
+      beginner: {
+        howItBreaks: 'Changing the lock doesn’t kick out someone already inside using a copied wristband.',
+        howToProtect: 'Hit “sign out everywhere” first, then change the password on a clean device.',
+      },
+      blue: {
+        howItBreaks: 'Surviving refresh tokens keep minting fresh access tokens in the background.',
+        howToProtect: 'Trigger IdP global revocation and invalidate token families before password reset.',
+      },
+      pentester: {
+        howItBreaks: 'Reset endpoints often rotate password hashes without invalidating active JWT/refresh state.',
+        howToProtect: 'Test whether pre-reset tokens return 401 immediately after a password change.',
+      },
+    },
+  },
+  {
+    id: 'q2-httponly',
+    number: '02',
+    topic: 'Script Access Control',
+    prompt: 'Which cookie flag stops injected JavaScript (XSS) from reading a session cookie via document.cookie?',
+    options: [
+      { id: 'a', label: 'Secure' },
+      { id: 'b', label: 'SameSite=Lax' },
+      { id: 'c', label: 'HttpOnly' },
+      { id: 'd', label: 'Max-Age' },
+    ],
+    correctOptionId: 'c',
+    keyFix: 'Set the HttpOnly attribute on every authentication and session cookie.',
+    lenses: {
+      beginner: {
+        howItBreaks: 'Without a script barrier, sneaky code on a page can read your login pass in one line.',
+        howToProtect: 'Turn on HttpOnly so cookies travel only to the server—never to page scripts.',
+      },
+      blue: {
+        howItBreaks: 'A single XSS bug dumps bearer session strings straight out of browser memory.',
+        howToProtect: 'Enforce HttpOnly via gateway policy and monitor Set-Cookie headers in staging.',
+      },
+      pentester: {
+        howItBreaks: 'Missing HttpOnly turns reflected or stored XSS into instant session theft.',
+        howToProtect: 'Verify every auth cookie in Set-Cookie includes HttpOnly and tight Path/Domain scope.',
+      },
+    },
+  },
+  {
+    id: 'q3-disk',
+    number: '03',
+    topic: 'Disk Theft Bypass',
+    prompt: 'Why can an attacker still steal a cookie that has HttpOnly, Secure, AND SameSite enabled?',
+    options: [
+      { id: 'a', label: 'Those flags disable encryption inside Chrome and Edge.' },
+      { id: 'b', label: 'Infostealer malware reads the browser’s cookie database straight from disk.' },
+      { id: 'c', label: 'SameSite only protects cookies on mobile phones.' },
+      { id: 'd', label: 'HTTPS strips HttpOnly during redirects.' },
+    ],
+    correctOptionId: 'b',
+    keyFix: 'Pair browser flags with endpoint protection, extension allowlists, and device-bound tokens.',
+    lenses: {
+      beginner: {
+        howItBreaks: 'Cookie flags only guard traffic in the browser—malware can copy the saved file directly.',
+        howToProtect: 'Block untrusted downloads and use hardware-bound logins that break off your laptop.',
+      },
+      blue: {
+        howItBreaks: 'Header flags don’t stop local processes reading the SQLite Cookies store under user context.',
+        howToProtect: 'Alert on non-browser access to profile stores and pair with EDR isolation + DBSC.',
+      },
+      pentester: {
+        howItBreaks: 'Local infostealers bypass all three browser flags by extracting profile databases offline.',
+        howToProtect: 'Validate endpoint execution controls and confirm tokens cannot replay on another host.',
+      },
+    },
+  },
+  {
+    id: 'q4-dpop',
+    number: '04',
+    topic: 'Device Binding',
+    prompt: 'What makes Device-Bound tokens (DPoP / DBSC) stop replay attacks after a cookie is copied?',
+    options: [
+      { id: 'a', label: 'They hide the cookie inside an email attachment.' },
+      { id: 'b', label: 'The copied token fails without a proof signed by the original laptop’s hardware key.' },
+      { id: 'c', label: 'They double the length of the user’s password.' },
+      { id: 'd', label: 'They prevent users from opening more than one tab.' },
+    ],
+    correctOptionId: 'b',
+    keyFix: 'Bind short-lived, rotating session tokens to device hardware keys via DPoP or DBSC.',
+    lenses: {
+      beginner: {
+        howItBreaks: 'Plain bearer cookies work for anyone holding the text, no matter which computer they use.',
+        howToProtect: 'Hardware-bound tokens act like a badge tied to your laptop chip—copies fail elsewhere.',
+      },
+      blue: {
+        howItBreaks: 'Bearer sessions lack cryptographic proof of possession, enabling cross-device replay.',
+        howToProtect: 'Adopt DPoP/DBSC with short TTLs and fast rotation across managed IdP apps.',
+      },
+      pentester: {
+        howItBreaks: 'Replaying an unbound token from a proxy succeeds because possession alone grants access.',
+        howToProtect: 'Confirm exported test tokens are rejected without the matching client-side key signature.',
+      },
+    },
+  },
+  {
+    id: 'q5-asn',
+    number: '05',
+    topic: 'Live Replay Response',
+    prompt: 'An alert shows a coworker’s active email session just jumped to an unfamiliar cloud ASN overseas. What is your first move?',
+    options: [
+      { id: 'a', label: 'Wait until morning to ask if they are traveling.' },
+      { id: 'b', label: 'Change their password and leave active sessions running.' },
+      { id: 'c', label: 'Revoke all active IdP sessions and refresh tokens immediately.' },
+      { id: 'd', label: 'Delete the alert and clear browser history.' },
+    ],
+    correctOptionId: 'c',
+    keyFix: 'Revoke active IdP sessions and refresh tokens first, isolate the host, then reset credentials.',
+    lenses: {
+      beginner: {
+        howItBreaks: 'Waiting or resetting only the password lets an intruder stay inside reading mail right now.',
+        howToProtect: 'Kill live access first, then verify the laptop is clean before updating passwords.',
+      },
+      blue: {
+        howItBreaks: 'A sudden mid-session ASN jump is a classic cookie-replay signal during active takeover.',
+        howToProtect: 'Follow containment order: isolate endpoint → revoke IdP tokens → reset → audit rules.',
+      },
+      pentester: {
+        howItBreaks: 'Apps that fail to revoke or step-up on abrupt ASN/posture drift allow silent persistence.',
+        howToProtect: 'Confirm continuous access evaluation forces 401/re-auth on simulated replay jumps.',
+      },
+    },
+  },
+  {
+    id: 'q6-bola',
+    number: '06',
+    topic: 'API Ownership Check',
+    prompt: 'What is the proper server-side fix for BOLA / IDOR on GET /api/orders/102?',
+    options: [
+      { id: 'a', label: 'Hide the order number button in the frontend UI.' },
+      { id: 'b', label: 'Encode 102 in Base64 before sending it in the URL.' },
+      { id: 'c', label: 'Verify order.owner_id === session.user_id on the server and return 403 on mismatch.' },
+      { id: 'd', label: 'Ask users nicely not to edit numbers in the address bar.' },
+    ],
+    correctOptionId: 'c',
+    keyFix: 'Enforce server-side ownership checks (order.owner_id === session.user_id) and return 403 Forbidden.',
+    lenses: {
+      beginner: {
+        howItBreaks: 'Hiding or scrambling the link still lets anyone peek if the server skips checking ownership.',
+        howToProtect: 'Always make the server check “does this belong to you?” before handing back data.',
+      },
+      blue: {
+        howItBreaks: 'Unscoped object lookups let one compromised token scrape records sequentially.',
+        howToProtect: 'Use centralized authorization middleware, rate limits, and alerts on sequential ID reads.',
+      },
+      pentester: {
+        howItBreaks: 'Client-side hiding and Base64 obfuscation fail immediately against direct API requests.',
+        howToProtect: 'Swap IDs between two owned test accounts and verify consistent 403 Forbidden responses.',
+      },
+    },
+  },
+];
+
+
