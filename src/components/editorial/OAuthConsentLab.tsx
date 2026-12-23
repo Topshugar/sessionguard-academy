@@ -79,8 +79,11 @@ export function OAuthConsentLab({
     >
       <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
         <div className="space-y-2 max-w-2xl">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
             <span>OAuth Consent Lab · {activeLensMeta.label} lens</span>
+            <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-tight text-slate-500 dark:text-slate-400 bg-slate-200/70 dark:bg-slate-800/80 px-2 py-0.5 rounded whitespace-nowrap">
+              CISA • App Consent Governance
+            </span>
             {progress.completed && (
               <>
                 <span aria-hidden="true">·</span>
@@ -176,35 +179,37 @@ export function OAuthConsentLab({
             </div>
 
             {/* Instant Outcome Banner */}
-            {choice === 'approve' && (
-              <div
-                role="alert"
-                className="rounded-xl border border-rose-300 bg-rose-50/70 dark:border-rose-800/80 dark:bg-rose-950/30 p-4 space-y-1.5 text-xs sm:text-sm"
-              >
-                <p className="font-semibold text-rose-700 dark:text-rose-300 flex items-center gap-1.5">
-                  <ShieldAlert className="w-4 h-4 shrink-0" />
-                  <span>Over-scoped grant approved — persistent backdoor open</span>
-                </p>
-                <p className="text-rose-900 dark:text-rose-100 leading-relaxed">
-                  Because <code className="font-mono text-xs">offline_access</code> was approved alongside full mail and file scopes, this app’s OAuth refresh grant survives <strong>both</strong> password resets <strong>and</strong> browser cookie revocation. Click <strong>Block &amp; Revoke Grant</strong> to stop it properly.
-                </p>
-              </div>
-            )}
+            <div aria-live="polite">
+              {choice === 'approve' && (
+                <div
+                  role="alert"
+                  className="rounded-xl border border-rose-300 bg-rose-50/70 dark:border-rose-800/80 dark:bg-rose-950/30 p-4 space-y-1.5 text-xs sm:text-sm"
+                >
+                  <p className="font-semibold text-rose-700 dark:text-rose-300 flex items-center gap-1.5">
+                    <ShieldAlert className="w-4 h-4 shrink-0" />
+                    <span>Over-scoped grant approved — persistent backdoor open</span>
+                  </p>
+                  <p className="text-rose-900 dark:text-rose-100 leading-relaxed">
+                    Because <code className="font-mono text-xs">offline_access</code> was approved alongside full mail and file scopes, this app’s OAuth refresh grant survives <strong>both</strong> password resets <strong>and</strong> browser cookie revocation. Click <strong>Block &amp; Revoke Grant</strong> to stop it properly.
+                  </p>
+                </div>
+              )}
 
-            {choice === 'block' && (
-              <div
-                role="status"
-                className="rounded-xl border border-emerald-300 bg-emerald-50/60 dark:border-emerald-800/80 dark:bg-emerald-950/25 p-4 space-y-1.5 text-xs sm:text-sm"
-              >
-                <p className="font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 shrink-0" />
-                  <span>Grant blocked — API backdoor closed</span>
-                </p>
-                <p className="text-emerald-950 dark:text-emerald-100 leading-relaxed">
-                  Revoking the enterprise app registration cuts off its refresh tokens immediately. <strong>Admin fix:</strong> enable an enterprise app consent policy requiring IT review for unverified apps, and run periodic OAuth grant audits to remove stale permissions.
-                </p>
-              </div>
-            )}
+              {choice === 'block' && (
+                <div
+                  role="status"
+                  className="rounded-xl border border-emerald-300 bg-emerald-50/60 dark:border-emerald-800/80 dark:bg-emerald-950/25 p-4 space-y-1.5 text-xs sm:text-sm"
+                >
+                  <p className="font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 shrink-0" />
+                    <span>Grant blocked — API backdoor closed</span>
+                  </p>
+                  <p className="text-emerald-950 dark:text-emerald-100 leading-relaxed">
+                    Revoking the enterprise app registration cuts off its refresh tokens immediately. <strong>Admin fix:</strong> enable an enterprise app consent policy requiring IT review for unverified apps, and run periodic OAuth grant audits to remove stale permissions.
+                  </p>
+                </div>
+              )}
+            </div>
 
             {/* Lens Takeaway */}
             <div className="pt-4 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">

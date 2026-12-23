@@ -1,6 +1,6 @@
 {
   "name": "SessionGuard Academy",
-  "description": "Interactive cybersecurity learning workspace teaching defenders how infostealers, session cookie theft, and browser attacks work—and how to stop them.",
+  "description": "Learn session security through zero-backend Attack → Protect → Prove labs: replay defense, DPoP/DBSC, OAuth consent, OWASP bugs, and a 60s quiz.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

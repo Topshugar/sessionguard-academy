@@ -74,3 +74,55 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@media print {
+  @page {
+    size: auto;
+    margin: 16mm;
+  }
+
+  html,
+  body,
+  .dark body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    min-height: auto !important;
+    transition: none !important;
+  }
+
+  header,
+  main,
+  footer,
+  [data-jump-bar],
+  #community,
+  .print-hidden {
+    display: none !important;
+  }
+
+  #progress {
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .completion-card-print {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    animation: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .completion-card-print * {
+    color: #0f172a !important;
+    box-shadow: none !important;
+  }
+
+  .completion-stat-tile {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+}

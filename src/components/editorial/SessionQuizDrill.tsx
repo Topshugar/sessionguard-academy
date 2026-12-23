@@ -176,7 +176,7 @@ export function SessionQuizDrill({
 
   return (
     <section
-      id="drill"
+      id="quiz"
       className="py-10 md:py-16 bg-[#f8fafc] dark:bg-[#0f172a] scroll-mt-28"
     >
       <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
@@ -291,6 +291,7 @@ export function SessionQuizDrill({
                       key={opt.id}
                       type="button"
                       disabled={isAnswered}
+                      aria-pressed={isChosen}
                       onClick={() => handleSelectOption(currentQuestion.id, opt.id)}
                       className={`w-full text-left px-4 py-3 min-h-[48px] rounded-xl border text-sm transition-colors flex items-center justify-between gap-3 ${buttonClass} ${
                         isAnswered ? 'cursor-default' : 'cursor-pointer'
@@ -309,41 +310,43 @@ export function SessionQuizDrill({
               </div>
 
               {/* Tight 2-Line Lens Explanation */}
-              {isAnswered && lensExplanation && (
-                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0f172a] p-4 space-y-3">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
-                    <div className="space-y-1">
-                      <p className="font-semibold text-rose-600 dark:text-rose-400">
-                        How it breaks
-                      </p>
-                      <p className="text-slate-700 dark:text-slate-300">
-                        {lensExplanation.howItBreaks}
-                      </p>
+              <div aria-live="polite">
+                {isAnswered && lensExplanation && (
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0f172a] p-4 space-y-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
+                      <div className="space-y-1">
+                        <p className="font-semibold text-rose-600 dark:text-rose-400">
+                          How it breaks
+                        </p>
+                        <p className="text-slate-700 dark:text-slate-300">
+                          {lensExplanation.howItBreaks}
+                        </p>
+                      </div>
+                      <div className="space-y-1">
+                        <p className="font-semibold text-emerald-700 dark:text-emerald-400">
+                          How to protect
+                        </p>
+                        <p className="text-slate-700 dark:text-slate-300">
+                          {lensExplanation.howToProtect}
+                        </p>
+                      </div>
                     </div>
-                    <div className="space-y-1">
-                      <p className="font-semibold text-emerald-700 dark:text-emerald-400">
-                        How to protect
-                      </p>
-                      <p className="text-slate-700 dark:text-slate-300">
-                        {lensExplanation.howToProtect}
-                      </p>
-                    </div>
-                  </div>
 
-                  <div className="flex justify-end pt-2 border-t border-slate-200/80 dark:border-slate-800">
-                    <button
-                      type="button"
-                      onClick={handleAdvance}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white text-xs font-medium transition-colors duration-150 whitespace-nowrap"
-                    >
-                      <span>
-                        {currentIndex + 1 >= TOTAL_QUESTIONS ? 'See Results' : 'Next Question'}
-                      </span>
-                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                    </button>
+                    <div className="flex justify-end pt-2 border-t border-slate-200/80 dark:border-slate-800">
+                      <button
+                        type="button"
+                        onClick={handleAdvance}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white text-xs font-medium transition-colors duration-150 whitespace-nowrap"
+                      >
+                        <span>
+                          {currentIndex + 1 >= TOTAL_QUESTIONS ? 'See Results' : 'Next Question'}
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                      </button>
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
         )}
@@ -351,7 +354,10 @@ export function SessionQuizDrill({
         {/* Phase 3: Results & Missed Review */}
         {phase === 'finished' && (
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141e33] p-6 sm:p-8 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+            <div
+              aria-live="polite"
+              className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800"
+            >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-slate-900 dark:text-slate-50">

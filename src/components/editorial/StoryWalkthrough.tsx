@@ -105,9 +105,14 @@ export function StoryWalkthrough({
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Connected walkthrough · {activeLensMeta.label} lens · {stoppedCount} of 4 defenses turned on
-            </p>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span>
+                Connected walkthrough · {activeLensMeta.label} lens · {stoppedCount} of 4 defenses turned on
+              </span>
+              <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-tight text-slate-500 dark:text-slate-400 bg-slate-200/70 dark:bg-slate-800/80 px-2 py-0.5 rounded whitespace-nowrap">
+                NIST SP 800-63B
+              </span>
+            </div>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 [text-wrap:balance]">
               The 60-Second Account Takeover
             </h2>

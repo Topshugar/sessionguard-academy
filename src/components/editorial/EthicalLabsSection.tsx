@@ -175,7 +175,10 @@ export function EthicalLabsSection({
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141e33] p-6 sm:p-7 flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="flex items-start justify-between gap-4">
-                <div className="space-y-1">
+                <div className="space-y-1.5">
+                  <span className="inline-block font-mono text-[10px] sm:text-[11px] font-medium tracking-tight text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#0f172a] px-2 py-0.5 rounded whitespace-nowrap">
+                    OWASP API1 • CWE-639
+                  </span>
                   <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
                     Why changing an ID shouldn’t show someone else’s data
                   </h3>
@@ -334,7 +337,10 @@ export function EthicalLabsSection({
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141e33] p-6 sm:p-7 flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="flex items-start justify-between gap-4">
-                <div className="space-y-1">
+                <div className="space-y-1.5">
+                  <span className="inline-block font-mono text-[10px] sm:text-[11px] font-medium tracking-tight text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#0f172a] px-2 py-0.5 rounded whitespace-nowrap">
+                    OWASP A03 • CWE-89
+                  </span>
                   <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
                     Why bad code leaks data
                   </h3>
@@ -541,46 +547,48 @@ export function EthicalLabsSection({
             })}
           </div>
 
-          {selectedLogLine !== null && (
-            <div
-              className={`rounded-xl border p-4 space-y-3 ${
-                selectedLogLine === 4
-                  ? 'border-emerald-300 bg-emerald-50/60 dark:border-emerald-800/80 dark:bg-emerald-950/25'
-                  : 'border-rose-300 bg-rose-50/60 dark:border-rose-800/80 dark:bg-rose-950/25'
-              }`}
-            >
-              <p
-                className={`text-xs sm:text-sm font-semibold ${
+          <div aria-live="polite">
+            {selectedLogLine !== null && (
+              <div
+                className={`rounded-xl border p-4 space-y-3 ${
                   selectedLogLine === 4
-                    ? 'text-emerald-800 dark:text-emerald-300'
-                    : 'text-rose-700 dark:text-rose-300'
+                    ? 'border-emerald-300 bg-emerald-50/60 dark:border-emerald-800/80 dark:bg-emerald-950/25'
+                    : 'border-rose-300 bg-rose-50/60 dark:border-rose-800/80 dark:bg-rose-950/25'
                 }`}
               >
-                {selectedLogLine === 4
-                  ? 'Exact match — Line 04 proves session replay.'
-                  : selectedLogLine === 3
-                    ? 'Close! Line 03 shows how the cookie was likely stolen, not the hijack proof itself. Look for the first replay.'
-                    : selectedLogLine === 5
-                      ? 'Almost! Line 05 is a follow-on read from the attacker. Check which line shows the very first jump to ASN 14061.'
-                      : 'That line is normal activity from Maya’s original network (ASN 7922). Look where the same SID jumps networks.'}
-              </p>
+                <p
+                  className={`text-xs sm:text-sm font-semibold ${
+                    selectedLogLine === 4
+                      ? 'text-emerald-800 dark:text-emerald-300'
+                      : 'text-rose-700 dark:text-rose-300'
+                  }`}
+                >
+                  {selectedLogLine === 4
+                    ? 'Exact match — Line 04 proves session replay.'
+                    : selectedLogLine === 3
+                      ? 'Close! Line 03 shows how the cookie was likely stolen, not the hijack proof itself. Look for the first replay.'
+                      : selectedLogLine === 5
+                        ? 'Almost! Line 05 is a follow-on read from the attacker. Check which line shows the very first jump to ASN 14061.'
+                        : 'That line is normal activity from Maya’s original network (ASN 7922). Look where the same SID jumps networks.'}
+                </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs leading-relaxed">
-                <div className="space-y-1">
-                  <p className="font-semibold text-rose-600 dark:text-rose-400">
-                    How It Was Done
-                  </p>
-                  <p className="text-slate-700 dark:text-slate-300">{spotLeakLens.howDone}</p>
-                </div>
-                <div className="space-y-1">
-                  <p className="font-semibold text-emerald-700 dark:text-emerald-400">
-                    How to Protect
-                  </p>
-                  <p className="text-slate-700 dark:text-slate-300">{spotLeakLens.howProtect}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs leading-relaxed">
+                  <div className="space-y-1">
+                    <p className="font-semibold text-rose-600 dark:text-rose-400">
+                      How It Was Done
+                    </p>
+                    <p className="text-slate-700 dark:text-slate-300">{spotLeakLens.howDone}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="font-semibold text-emerald-700 dark:text-emerald-400">
+                      How to Protect
+                    </p>
+                    <p className="text-slate-700 dark:text-slate-300">{spotLeakLens.howProtect}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </section>

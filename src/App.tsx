@@ -10,6 +10,7 @@ import {
   ChevronDown,
   Copy,
   Moon,
+  Printer,
   RotateCcw,
   Sparkles,
   Sun,
@@ -17,6 +18,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { BrandMark } from './components/editorial/BrandMark';
+import { CommunitySection } from './components/editorial/CommunitySection';
 import { CompletionCelebration } from './components/editorial/CompletionCelebration';
 import { EthicalLabsSection } from './components/editorial/EthicalLabsSection';
 import { GlossaryDrawer } from './components/editorial/GlossaryDrawer';
@@ -388,7 +390,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 dark:bg-[#0f172a] dark:text-slate-50 transition-colors duration-150">
       {/* Compact Sticky Header (h-14 max) */}
-      <header className="sticky top-0 z-40 bg-[#f8fafc]/95 dark:bg-[#0f172a]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+      <header className="sticky top-0 z-40 bg-[#f8fafc]/95 dark:bg-[#0f172a]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 print:hidden">
         <div className="max-w-6xl mx-auto h-14 px-4 sm:px-8 flex items-center justify-between gap-3 lg:gap-6">
           {/* Zone 1: BrandMark + Wordmark */}
           <a
@@ -422,10 +424,10 @@ export default function App() {
               The Story
             </a>
             <a
-              href="#playground"
+              href="#shield"
               className="hover:text-slate-900 dark:hover:text-slate-50 transition-colors whitespace-nowrap shrink-0"
             >
-              Playground
+              Shield
             </a>
             <a
               href="#labs"
@@ -434,10 +436,10 @@ export default function App() {
               Labs
             </a>
             <a
-              href="#drill"
+              href="#quiz"
               className="hover:text-slate-900 dark:hover:text-slate-50 transition-colors whitespace-nowrap shrink-0"
             >
-              Drill
+              Quiz
             </a>
           </nav>
 
@@ -599,7 +601,7 @@ export default function App() {
       <SectionJumpBar />
 
       {/* Main Scrollable Story */}
-      <main>
+      <main className="print:hidden">
         <HeroSurfaceMap roleLens={state.roleLens} />
         <StoryWalkthrough
           roleLens={state.roleLens}
@@ -655,7 +657,7 @@ export default function App() {
         className="py-10 md:py-16 bg-slate-100/70 dark:bg-[#0b1220] scroll-mt-28"
       >
         <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-4">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between gap-4 print:hidden">
             <div className="space-y-0.5">
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
                 Your Progress
@@ -671,7 +673,7 @@ export default function App() {
 
           {/* Screenshot-ready Completion Card */}
           <div
-            className={`rounded-2xl border p-6 sm:p-8 space-y-6 shadow-xs transition-colors duration-150 ${
+            className={`completion-card-print rounded-2xl border p-6 sm:p-8 space-y-6 shadow-xs transition-colors duration-150 ${
               allCompleted
                 ? 'border-emerald-300 bg-white dark:border-emerald-800/80 dark:bg-[#141e33] animate-completion-glow'
                 : 'border-slate-200/80 bg-white dark:border-slate-800 dark:bg-[#141e33]'
@@ -710,7 +712,7 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
+              <div className="completion-stat-tile rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   Walkthrough
                 </p>
@@ -718,7 +720,7 @@ export default function App() {
                   {walkthroughDone}/4
                 </p>
               </div>
-              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
+              <div className="completion-stat-tile rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   Replay Lab
                 </p>
@@ -726,7 +728,7 @@ export default function App() {
                   {replayDone}/1
                 </p>
               </div>
-              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
+              <div className="completion-stat-tile rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   Cookie Shield
                 </p>
@@ -734,7 +736,7 @@ export default function App() {
                   {shieldDone}/4
                 </p>
               </div>
-              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
+              <div className="completion-stat-tile rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   OAuth Consent
                 </p>
@@ -742,7 +744,7 @@ export default function App() {
                   {oauthDone}/1
                 </p>
               </div>
-              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
+              <div className="completion-stat-tile rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   First 3 Moves
                 </p>
@@ -750,7 +752,7 @@ export default function App() {
                   {movesDone}/3
                 </p>
               </div>
-              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
+              <div className="completion-stat-tile rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   Ethical Labs
                 </p>
@@ -758,7 +760,7 @@ export default function App() {
                   {ethicalDone}/2
                 </p>
               </div>
-              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
+              <div className="completion-stat-tile rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   Spot the Leak
                 </p>
@@ -766,7 +768,7 @@ export default function App() {
                   {spotLeakDone}/1
                 </p>
               </div>
-              <div className="rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
+              <div className="completion-stat-tile rounded-xl bg-slate-50 dark:bg-[#0f172a] p-3.5 space-y-1">
                 <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   Quiz
                 </p>
@@ -783,7 +785,7 @@ export default function App() {
                   {displayDate}
                 </strong>
               </span>
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-4 print:hidden">
                 {allCompleted && (
                   <button
                     type="button"
@@ -794,15 +796,20 @@ export default function App() {
                     <span>Celebrate</span>
                   </button>
                 )}
-                <span className="font-mono text-[11px]">
-                  100% client-side · Zero telemetry
-                </span>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors duration-150 whitespace-nowrap"
+                >
+                  <Printer className="w-3.5 h-3.5 shrink-0" />
+                  <span>Print / Save PDF</span>
+                </button>
               </div>
             </div>
           </div>
 
           {/* Card Actions Underneath (Primary + Tertiary text link) */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 print:hidden">
             <button
               type="button"
               onClick={handleCopySummary}
@@ -855,11 +862,16 @@ export default function App() {
               )}
             </div>
           </div>
+          <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 text-center sm:text-left print:hidden">
+            100% client-side sandbox • Zero backend • No telemetry • Simulated dummy data only
+          </p>
         </div>
       </section>
 
+      <CommunitySection />
+
       {/* Quiet Editorial Footer */}
-      <footer className="border-t border-slate-200 dark:border-slate-800 py-8">
+      <footer className="border-t border-slate-200 dark:border-slate-800 py-8 print:hidden">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <p className="inline-flex items-center gap-2 text-sm text-slate-900 dark:text-slate-50">
             <BrandMark className="w-4 h-4 shrink-0 text-slate-900 dark:text-slate-50" />
@@ -868,8 +880,8 @@ export default function App() {
               <span className="font-normal text-slate-500 dark:text-slate-400">Academy</span>
             </span>
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Simulated sandboxes for legal learning only. All progress stays in your browser.
+          <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+            100% client-side sandbox • Zero backend • No telemetry • Simulated dummy data only
           </p>
         </div>
       </footer>

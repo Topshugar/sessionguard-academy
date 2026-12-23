@@ -112,7 +112,7 @@ export function PlaygroundSection({
 
   return (
     <section
-      id="playground"
+      id="shield"
       className="py-10 md:py-16 bg-slate-100/70 dark:bg-[#0b1220] scroll-mt-28"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
@@ -181,9 +181,14 @@ export function PlaygroundSection({
           <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141e33] p-6 sm:p-7 flex flex-col justify-between gap-6">
             <div className="space-y-6">
               <div className="space-y-1">
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
-                  Cookie Shield
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+                    Cookie Shield
+                  </h3>
+                  <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-tight text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#0f172a] px-2 py-0.5 rounded whitespace-nowrap">
+                    Zero Trust • Session Binding
+                  </span>
+                </div>
                 <p className="text-sm text-slate-600 dark:text-slate-400">
                   Flip all four protections—including the Boss Level hardware binding toggle—to stop replay attacks.
                 </p>
@@ -228,8 +233,9 @@ export function PlaygroundSection({
                     <button
                       key={item.key}
                       type="button"
+                      role="switch"
+                      aria-checked={on}
                       onClick={() => onToggleShield(item.key)}
-                      aria-pressed={on}
                       className={`w-full text-left rounded-xl border p-3.5 min-h-[68px] flex items-center justify-between gap-4 transition-colors duration-150 ${
                         on
                           ? 'border-emerald-300 bg-emerald-50/70 dark:border-emerald-800 dark:bg-emerald-950/30'
@@ -272,6 +278,7 @@ export function PlaygroundSection({
 
               {/* Crisp How It Was Done vs. How to Protect Comparison Below Switches */}
               <div
+                aria-live="polite"
                 className={`rounded-xl border p-4 space-y-3 transition-colors duration-150 ${
                   allProtected
                     ? 'border-emerald-300 bg-emerald-50/50 dark:border-emerald-800/80 dark:bg-emerald-950/20'
@@ -438,18 +445,20 @@ export function PlaygroundSection({
                         })}
                       </div>
 
-                      {chosenOpt && (
-                        <div className="flex items-start gap-2 pt-1 text-xs leading-relaxed">
-                          {chosenOpt.isSmartest ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                          ) : (
-                            <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
-                          )}
-                          <span className="text-slate-700 dark:text-slate-300">
-                            {chosenOpt.feedback}
-                          </span>
-                        </div>
-                      )}
+                      <div aria-live="polite">
+                        {chosenOpt && (
+                          <div className="flex items-start gap-2 pt-1 text-xs leading-relaxed">
+                            {chosenOpt.isSmartest ? (
+                              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                            ) : (
+                              <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                            )}
+                            <span className="text-slate-700 dark:text-slate-300">
+                              {chosenOpt.feedback}
+                            </span>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   );
                 })}

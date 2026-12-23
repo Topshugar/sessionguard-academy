@@ -160,15 +160,18 @@ export function ReplayLab({
 
   return (
     <section
-      id="replay-lab"
+      id="replay"
       className="py-10 md:py-16 bg-[#f8fafc] dark:bg-[#0f172a] scroll-mt-28"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
               <span>Replay Lab · {activeLensMeta.label} lens</span>
+              <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-tight text-slate-500 dark:text-slate-400 bg-slate-200/70 dark:bg-slate-800/80 px-2 py-0.5 rounded whitespace-nowrap">
+                NIST SP 800-63B
+              </span>
               {isComplete && (
                 <>
                   <span aria-hidden="true">·</span>
@@ -460,7 +463,7 @@ export function ReplayLab({
             <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
               Event log (latest 3 changes)
             </p>
-            <ul className="space-y-1.5 font-mono text-xs leading-relaxed">
+            <ul aria-live="polite" className="space-y-1.5 font-mono text-xs leading-relaxed">
               {eventLog.map((entry) => {
                 const toneClass =
                   entry.tone === 'danger'
