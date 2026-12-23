@@ -1,0 +1,6 @@
+{
+  "name": "SessionGuard Academy",
+  "description": "Interactive cybersecurity learning workspace teaching defenders how infostealers, session cookie theft, and browser attacks work—and how to stop them.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
